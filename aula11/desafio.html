@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nacionalidade</title>
+    <style>
+        body {
+            background-color: rgba(0, 0, 0, 0.586);
+            color: aliceblue;  
+        }
+        h1 {
+            text-align: center;
+        }
+        div {
+            width: 500px;
+            height: 500px;
+        }
+        input {
+            width: 120px;
+            border-radius: 2px;
+            border: 10px;
+            border-color: aliceblue;
+        }
+        input#button{
+            padding: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+    <h1>NACIONALIDADE</h1>
+    <h2>Descubra se você é <stronge>estrangeiro</stronge> ou <strong>brasileiro!</strong></h2>
+    De qual país você é? <input type="text" name="txtn" id="txtn">
+    <input type="button" value="VERIFICAR" onclick="verificar()" id="button">
+    <div id="nac">
+    </div>
+    <script>
+        function verificar() {
+        var txtnac = window.document.querySelector('input#txtn')
+        var txtnacionalidade = txtnac.value
+        var nac = window.document.querySelector('div#nac')
+
+        nac.innerHTML = `<p>Você vive no ${txtnacionalidade}.</p>`
+
+        if (txtnacionalidade != 'Brasil') {
+            nac.innerHTML += `<p>Você é <strong>estrangeiro!</strong></p>`
+        }else{
+            nac.innerHTML += `<p>Você é <strong>brasileiro!</strong></p>`
+        }
+        }
+    </script>
+    </div>
+</body>
+</html>
